@@ -1,6 +1,7 @@
 """Entry point: python -m app.main. Config + DB + seed + FastAPI + Telegram polling + alert resend loop + outbox worker."""
 import asyncio
 import logging
+import os
 from contextlib import asynccontextmanager
 
 import uvicorn
@@ -55,4 +56,7 @@ def health():
 
 
 if __name__ == "__main__":
-    uvicorn.run(app, port=int(SETTINGS.get("BOT_PORT", "8010")))
+    # Bind 0.0.0.0 so hosting platforms (Render, Railway, etc.) can reach the
+    # /health endpoint. Render sets $PORT; fall back to BOT_PORT locally.
+    port = int(os.environ.get("PORT", SETTINGS.get("BOT_PORT", "8010")))
+    uvicorn.run(app, host="0.0.0.0", port=port)

@@ -1,0 +1,40 @@
+# Render Blueprint for the leave-approval bot.
+# Docs: https://render.com/docs/blueprint-spec
+#
+# IMPORTANT NOTES
+# - The bot polls Telegram continuously, so it must run on an ALWAYS-ON instance.
+#   The free web plan sleeps after ~15 min of inactivity, which would stop polling.
+#   Use a paid instance (e.g. plan: starter) for real use.
+# - SQLite needs a persistent disk to survive restarts/deploys. Disks are a paid
+#   feature; on the free plan the DB resets whenever the service restarts.
+# - Set the secret values (marked sync: false) in the Render dashboard, or via
+#   `render env set`. Never commit real tokens.
+
+services:
+  - type: web
+    name: leave-bot
+    runtime: python
+    plan: starter            # always-on; free web services sleep and stop polling
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m app.main
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      # Persistent SQLite on a mounted disk (paid plans only).
+      - key: DATABASE_URL
+        value: sqlite:////var/data/leave_bot.db
+      # Required by app/config.py:
+      - key: ATTENDANCE_BASE_URL
+        sync: false
+      - key: ATTENDANCE_API_TOKEN
+        sync: false
+      # Telegram (optional for the leave flow, required to answer taps / send alerts):
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: DEV_TELEGRAM_CHAT_ID
+        sync: false
+    disk:
+      name: leave-bot-data
+      mountPath: /var/data
+      sizeGB: 1
