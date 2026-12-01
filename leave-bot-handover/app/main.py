@@ -20,6 +20,15 @@ SETTINGS = load_settings()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    # On Vercel (serverless) there is no writable filesystem and no always-on
+    # process: SQLite can't open its file and the Telegram pollers would run
+    # forever, so the invocation crashes with FUNCTION_INVOCATION_FAILED.
+    # Detect Vercel (it sets VERCEL=1) and serve /health only. On Render / a
+    # real always-on host VERCEL is unset, so the full bot runs as before.
+    if os.environ.get("VERCEL"):
+        logging.info("Running on Vercel (serverless): health-only; SQLite and Telegram pollers disabled.")
+        yield
+        return
     conn = db.connect(SETTINGS["DATABASE_URL"])
     db.init_db(conn)
     if SETTINGS.get("SEED_SAMPLE_DATA") == "1":  # fake roster for local trials only; real roster: HANDOVER.md R1
