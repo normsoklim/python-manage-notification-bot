@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+httpx
+python-telegram-bot>=21
+sqlalchemy
+tzdata
+pytest
+pytest-asyncio

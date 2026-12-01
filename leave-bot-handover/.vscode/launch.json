@@ -1,0 +1,16 @@
+{
+  // F5 = run the bot as a module (python -m app.main) with the venv interpreter.
+  // Running the file directly (python app/main.py) cannot work: sys.path[0] then
+  // points at app/, so "from app import ..." fails with No module named 'app'.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run leave-bot (python -m app.main)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "app.main",
+      "console": "integratedTerminal",
+      "justMyCode": false
+    }
+  ]
+}

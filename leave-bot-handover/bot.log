@@ -1,0 +1,6 @@
+INFO:     Started server process [11700]
+INFO:     Waiting for application startup.
+INFO:telegram.ext.Application:Application started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8010 (Press CTRL+C to quit)
+^C

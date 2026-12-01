@@ -1,0 +1,11 @@
+{
+  // Use the project virtual environment, not the Microsoft Store Python on PATH.
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+
+  // Code Runner: run through the venv interpreter, in a real terminal so the
+  // server keeps running and Ctrl+C stops it.
+  "code-runner.runInTerminal": true,
+  "code-runner.executorMap": {
+    "python": "\"${workspaceFolder}/.venv/Scripts/python.exe\" -u"
+  }
+}

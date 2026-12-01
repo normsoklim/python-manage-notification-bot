@@ -1,0 +1,19 @@
+INFO:     Started server process [26696]
+INFO:     Waiting for application startup.
+INFO:telegram.ext.Application:Application started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8010 (Press CTRL+C to quit)
+WARNING:app.external:external poll failed (ConnectError: All connection attempts failed); retrying in 30s
+WARNING:app.external:external poll failed (ReadError: ReadError); retrying in 30s
+WARNING:app.external:external poll failed (ConnectError: All connection attempts failed); retrying in 30s
+WARNING:app.external:external poll failed (ConnectError: All connection attempts failed); retrying in 30s
+WARNING:app.external:external poll failed (ConnectError: All connection attempts failed); retrying in 30s
+WARNING:app.external:external poll failed (ConnectError: All connection attempts failed); retrying in 30s
+WARNING:app.external:external poll failed (ConnectError: All connection attempts failed); retrying in 30s
+WARNING:app.external:external poll failed (ConnectError: All connection attempts failed); retrying in 30s
+WARNING:app.external:external poll failed (ReadError: ReadError); retrying in 30s
+WARNING:app.external:external poll failed (ReadTimeout: ReadTimeout); retrying in 30s
+WARNING:app.external:external poll failed (ReadTimeout: ReadTimeout); retrying in 30s
+WARNING:app.external:external poll failed (ConnectError: All connection attempts failed); retrying in 30s
+WARNING:app.external:external poll failed (ReadTimeout: ReadTimeout); retrying in 30s
+WARNING:app.external:external poll failed (ReadError: ReadError); retrying in 30s
